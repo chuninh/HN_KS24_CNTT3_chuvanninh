@@ -114,7 +114,7 @@ WHERE r.price_per_day > ( SELECT AVG(r.price_per_day) FROM rooms r );
 -- cau 3 
 SELECT r.room_id,r.room_type ,r.price_per_day 
 FROM rooms r 
-WHERE r.room_id = (SELECT r.room_id FROM bookings GROUP BY r.room_id ORDER BY COUNT(*) DESC LIMIT 1);
+WHERE r.room_id = (SELECT room_id FROM bookings b GROUP BY room_id ORDER BY COUNT(b.booking_id) DESC LIMIT 1);
 
 
 
